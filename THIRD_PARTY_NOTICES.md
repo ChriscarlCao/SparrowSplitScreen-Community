@@ -81,10 +81,8 @@ SOFTWARE.
 
 ## Local component reserve
 
-`/Volumes/CHRISCARL/Migration/Users/chriscarl/开发工具和组件`
-
-The reserve was used as a read-only selection catalogue, following its own
-routing rules and licence checks:
+A local reference catalogue was used to study interaction ideas and
+review licence information:
 
 - **liquid-glass** (MIT) — concept notes on refraction and lensing. Sparrow
   uses the native macOS 26 `glassEffect` API, not the reserve's WebGL code.
@@ -95,9 +93,8 @@ routing rules and licence checks:
   is implemented from scratch with SwiftUI gestures and a text-entry mode.
 - **ui-reserve-router** — read-only selection rules; no code.
 
-No files from the reserve are copied into this repository. Droppy Code also
-exists there as a private reference source; its licence above governs the
-design ideas used here.
+No files from the catalogue are copied into this repository. See the
+Droppy Code attribution above for the design ideas used here.
 
 ---
 
