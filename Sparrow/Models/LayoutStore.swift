@@ -13,17 +13,17 @@ final class LayoutStore {
     private(set) var settings = AppSettings()
 
     private var pendingSave: DispatchWorkItem?
-    private let saveQueue = DispatchQueue(label: "com.chriscarl.sparrow.store", qos: .utility)
+    private let saveQueue = DispatchQueue(label: "org.sparrowsplitscreen.community.store", qos: .utility)
 
-    init(directory: URL? = nil) {
-        let base: URL
-        if let directory {
-            base = directory
-        } else {
-            let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
-                ?? URL(fileURLWithPath: NSHomeDirectory()).appendingPathComponent("Library/Application Support")
-            base = support.appendingPathComponent("Sparrow", isDirectory: true)
-        }
+    private static var systemApplicationSupportDirectory: URL {
+        FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
+            ?? URL(fileURLWithPath: NSHomeDirectory()).appendingPathComponent("Library/Application Support")
+    }
+
+    init(applicationSupportDirectory: URL? = nil) {
+        let support = applicationSupportDirectory ?? Self.systemApplicationSupportDirectory
+        // Do not automatically read, migrate or write the legacy Sparrow folder.
+        let base = support.appendingPathComponent("SparrowSplitScreen Community", isDirectory: true)
         self.directory = base
         layoutsURL = base.appendingPathComponent("layouts.json")
         settingsURL = base.appendingPathComponent("settings.json")
@@ -65,8 +65,13 @@ final class LayoutStore {
     /// Write everything pending before the app exits.
     func flush() {
         pendingSave?.cancel()
-        writeLayouts(layouts)
-        Self.write(settings, to: settingsURL)
+        // Drain queued writes before recording the final state and returning.
+        let finalLayouts = layouts
+        let finalSettings = settings
+        saveQueue.sync {
+            Self.write(finalLayouts, to: layoutsURL)
+            Self.write(finalSettings, to: settingsURL)
+        }
     }
 
     private func writeLayouts(_ layouts: [String: ScreenLayout]) {
