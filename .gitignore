@@ -1,0 +1,11 @@
+build/
+build-*/
+.build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+scripts/AppIcon.iconset/
+.DS_Store
+Sparrow.xcodeproj/
+*.zip
+*.xcresult

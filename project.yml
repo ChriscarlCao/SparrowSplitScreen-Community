@@ -1,0 +1,85 @@
+name: Sparrow
+options:
+  bundleIdPrefix: org.sparrowsplitscreen
+  deploymentTarget:
+    macOS: "26.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+  xcodeVersion: "27.3"
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    SWIFT_STRICT_CONCURRENCY: minimal
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEAD_CODE_STRIPPING: YES
+    ENABLE_HARDENED_RUNTIME: NO
+    CODE_SIGN_STYLE: Manual
+    ALWAYS_SEARCH_USER_PATHS: NO
+    CLANG_ENABLE_MODULES: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: NO
+
+targets:
+  Sparrow:
+    type: application
+    platform: macOS
+    sources:
+      - path: Sparrow
+        excludes:
+          - "Resources/Info.plist"
+    settings:
+      base:
+        PRODUCT_NAME: Sparrow
+        PRODUCT_BUNDLE_IDENTIFIER: org.sparrowsplitscreen.community
+        ENABLE_APP_SANDBOX: NO
+        COMBINE_HIDPI_IMAGES: YES
+        ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: NO
+    info:
+      path: Sparrow/Resources/Info.plist
+      properties:
+        CFBundleName: Sparrow
+        CFBundleDisplayName: Sparrow Community
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundlePackageType: APPL
+        LSUIElement: true
+        LSApplicationCategoryType: public.app-category.productivity
+        NSHighResolutionCapable: true
+        NSSupportsAutomaticGraphicsSwitching: true
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        NSHumanReadableCopyright: "© 2026 Chriscarl"
+
+  SparrowTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: SparrowTests
+      # Compile the pure models straight into the logic-test bundle: no
+      # hosted app, no GUI, no permission prompts during `xcodebuild test`.
+      - path: Sparrow/Models/AppTheme.swift
+      - path: Sparrow/Models/KeyBinding.swift
+      - path: Sparrow/Models/AppSettings.swift
+      - path: Sparrow/Models/Localization.swift
+      - path: Sparrow/Models/Zone.swift
+      - path: Sparrow/Models/DisplayInfo.swift
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.sparrowsplitscreen.community.tests
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: YES
+
+schemes:
+  Sparrow:
+    build:
+      targets:
+        Sparrow: all
+        SparrowTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - SparrowTests
+    archive:
+      config: Release
